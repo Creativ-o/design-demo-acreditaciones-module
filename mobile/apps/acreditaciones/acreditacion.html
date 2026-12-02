@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acreditación · Naowee</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/inter.css">
+<style>
+:root{--t:#0d1b2a;--t2:#646587;--b:#d8d9ea;--ok:#1f8923}
+*{box-sizing:border-box}
+html,body{margin:0;background:#f3f4f9;color:var(--t);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.demo-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 32px;background:#0d2a4b;color:#fff;font-size:13px}
+.demo-bar a{color:#ffd9a8;font-weight:600;text-decoration:none;white-space:nowrap}
+main{max-width:1000px;margin:16px auto;padding:0 16px 16px}
+.card{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 2px 12px rgba(40,40,52,.06)}
+.hero{position:relative;display:flex;align-items:center;gap:22px;padding:24px 36px;color:#fff;background:linear-gradient(120deg,rgba(74,31,110,.96),rgba(59,22,88,.94)),repeating-linear-gradient(45deg,#4a1f6e 0 14px,#43195f 14px 28px)}
+.foto{position:relative;flex:none;width:104px;height:104px;border-radius:50%;border:5px solid #4caf50;background:#7a4aa3;display:grid;place-items:center;font-size:32px;font-weight:700}
+.ring span{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);background:#4caf50;padding:1px 12px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.14em}
+.sello{position:absolute;right:-6px;bottom:-2px;width:34px;height:34px;border-radius:50%;background:#4caf50;display:grid;place-items:center;border:3px solid #4a1f6e}
+.info small{display:block;font-size:13px;margin-bottom:2px;opacity:.9}
+.info h1{margin:0 0 8px;font-size:28px;line-height:1.1;letter-spacing:-.01em}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:999px;background:#6a3a94;font-size:12px;font-weight:700}
+.logos{position:absolute;right:32px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:14px;opacity:.85}
+.logos img{height:36px;filter:brightness(0) invert(1)}.logos b{font-size:18px}
+.cuerpo{padding:20px 28px 22px}
+h2{margin:0 0 12px;font-size:20px;font-weight:600}
+.sec{margin-bottom:18px}
+.resumen{display:flex;border:1px solid var(--b);border-radius:18px;padding:14px 6px}
+.resumen > div{flex:1;text-align:center;padding:0 14px;border-left:1px solid var(--b)}.resumen > div:first-child{border-left:0}
+.resumen span{display:block;color:var(--t2);font-size:14px;margin-bottom:6px}.resumen b{font-size:18px;font-weight:600}
+.pill{display:inline-block;padding:2px 12px;border-radius:999px;font-size:13px;font-weight:600;background:#dff3e0;color:var(--ok)}.pill--off{background:#e9eaf2;color:var(--t2)}
+.pill--cat{color:#fff;font-size:14px;padding:3px 14px}
+.zonas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.zona{width:calc(20% - 10px);min-width:150px;background:#e6e8f4;border:1px solid var(--b);border-radius:18px;padding:14px 10px;text-align:center;font-size:13px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:72px}
+.zona img{width:30px;height:30px;object-fit:contain}
+.desc{display:flex;justify-content:space-between;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:14px;background:#5b2a86;color:#fff;font:600 15px Inter,system-ui,sans-serif;border:0;cursor:pointer;text-decoration:none}
+.btn:hover{background:#4a1f6e}
+.desc img{height:30px;opacity:.5}
+.aviso{margin:0 0 14px;padding:10px 16px;border-radius:14px;background:#fde4e1;color:#7a1710;border:1px solid #f6b9b3;font-size:14px}
+.vacio{max-width:460px;margin:96px auto;text-align:center;padding:0 16px}.vacio p{color:var(--t2);line-height:1.6}
+@media(max-width:760px){.hero{flex-direction:column;text-align:center;padding:24px 16px}.logos{position:static;transform:none}.resumen{flex-direction:column;gap:12px}.resumen > div{border-left:0}.zona{width:100%}.desc{flex-direction:column;gap:12px}}
+.tag--e{background:#dff3e0;color:#1f8923}.tag--e.off{background:#e9eaf2;color:#646587}
+.dos{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;margin-bottom:16px}
+.acr{border:1px solid var(--b);border-radius:20px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.acr__s{align-self:stretch;text-align:center;color:#fff;font-weight:700;font-size:26px;letter-spacing:.06em;padding:8px;border-radius:12px}
+.acr__q{width:150px;height:150px}.acr__q svg{width:100%;height:100%;display:block}
+.acr__c{font:600 13px ui-monospace,Menlo,monospace;color:var(--t2);letter-spacing:.08em}
+.acr dl{align-self:stretch;margin:4px 0 0}.acr dl div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--b);font-size:13px}.acr dt{color:var(--t2)}.acr dd{margin:0;font-weight:600;text-align:right}
+.acc h2{font-size:15px;margin:0 0 8px;color:var(--t2);text-transform:uppercase;letter-spacing:.06em}.acc h2:not(:first-child){margin-top:14px}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 14px}
+.it{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#a7a9c6;min-width:0}.it.on{color:var(--t)}
+.k{flex:none;min-width:40px;height:30px;padding:0 6px;display:inline-grid;place-items:center;border:2px solid #c9cbe0;border-radius:6px;font-size:14px;font-weight:700;color:#b7b9d4}.it.on .k{border-color:#25203f;color:#25203f}
+.k img{width:18px;height:18px;opacity:.45}.it.on .k img{opacity:1}
+.desc{margin-top:4px}
+@media(max-width:760px){.dos{grid-template-columns:1fr}.g{grid-template-columns:1fr 1fr}}
+</style></head>
+<body>
+<div class="demo-bar" id="demo-bar" hidden><span>Vista de demostración del perfil público que se abre al escanear el carnet.</span><a href="./">Volver a la demo</a></div>
+<div id="app"></div>
+<script>
+(function () {
+  var app = document.getElementById('app'), q = new URLSearchParams(location.search), id = q.get('p');
+  if (q.has('demo')) document.getElementById('demo-bar').hidden = false;
+  function lee(k, d) { try { return JSON.parse(localStorage.getItem(k) || 'null') || d; } catch (e) { return d; } }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var d = lee('naowee.acreditaciones.entrega.v1', { personas: [], lotes: [] });
+  var p = d.personas.filter(function (x) { return x.id === id && x.estado === 'ACREDITADO'; })[0];
+  if (!p) { app.innerHTML = '<div class="vacio"><h1>No encontramos esta acreditación</h1><p>El enlace puede estar incompleto o la acreditación aún no se ha generado. Si tienes dudas, escribe a <b>soporte@naowee.com</b>.</p></div>'; return; }
+  var ev = lee('naowee.acreditaciones.active-event', null), fase = ev && ev.phaseName ? String(ev.phaseName).replace(/^Fase\s+/i, '') : 'Regional';
+  var d2 = lee('naowee.acreditaciones.entrega.v1', { lotes: [] }), lote = (d2.lotes || []).filter(function (l) { return l.id === p.lote; })[0];
+  var off = !!p.inactiva, deleg = p.origen === 'delegacion';
+  var ini = p.nombre.split(/\s+/).slice(0, 2).map(function (x) { return x[0]; }).join('').toUpperCase();
+  var ICO = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6 8 6v8H4z"/><path d="M10 19v-5h4v5"/></svg>';
+  var kd = function (a) { return a.kind || (/^(área|area|zona)/i.test(a.name || '') ? 'zona' : /aliment|transporte|servicio|lavander/i.test(a.name || '') ? 'servicio' : 'zona'); };
+  var est = lee('naowee.acreditaciones-module.estado', {}), ap = est.accessPermissions || [], roles = est.roles || [], rol = roles.filter(function (x) { return String(x.role_name || '').replace(/\s*\([^)]*\)\s*$/, '') === p.tipo; })[0];
+  var mios = {}; ((rol && rol.permissions) || []).forEach(function (pm) { mios[pm.permission_id != null ? pm.permission_id : pm] = 1; });
+  var zonasT = ap.filter(function (a) { return kd(a) === 'zona'; }), servT = ap.filter(function (a) { return kd(a) === 'servicio'; });
+  var sedesT = []; ap.forEach(function (a) { (a.venue_list || []).forEach(function (v) { if (sedesT.indexOf(v) < 0) sedesT.push(v); }); });
+  var todas = ap.some(function (a) { return mios[a.id] && a.venue_name === 'Todas las sedes'; }) || !sedesT.length;
+  var cod3 = function (n) { return String(n).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase(); };
+  var CATS = lee('naowee.acreditaciones.categorias', null), cat = (Array.isArray(CATS) ? CATS : (CATS && CATS.lista) || []).filter(function (c) { return c.siglas === p.catAcred; })[0], col = (cat && cat.color) || '#1f4e9c';
+  var sig = String(p.tipo).normalize('NFD').replace(/[\u0300-\u036f]/g, '').slice(0, 3).toUpperCase();
+  var cod = (lote ? 'L' + lote.num + '-' : '') + String(p.id).replace(/\D/g, '').padStart(3, '0') + '-02';
+  function qr(seed) { var n = 25, h = 7, i, x, y, r = ''; for (i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+    for (y = 0; y < n; y++) for (x = 0; x < n; x++) { var f = (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7), on;
+      if (f) { var fx = x < 7 ? x : x - (n - 7), fy = y < 7 ? y : y - (n - 7); on = fx === 0 || fx === 6 || fy === 0 || fy === 6 || (fx >= 2 && fx <= 4 && fy >= 2 && fy <= 4); } else on = (((h ^ (x * 73856093) ^ (y * 19349663)) >>> 7) & 1) === 1;
+      if (on) r += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>'; }
+    return '<svg viewBox="0 0 ' + n + ' ' + n + '" fill="#25203f" shape-rendering="crispEdges" role="img" aria-label="Código QR de la acreditación">' + r + '</svg>'; }
+  var caja = function (k, on, img) { return '<span class="k' + (on ? ' on' : '') + '">' + (img ? '<img src="' + esc(img) + '" alt="">' : esc(k)) + '</span>'; };
+  var item = function (k, t, on, img) { return '<div class="it' + (on ? ' on' : '') + '">' + caja(k, on, img) + '<span>' + esc(t) + '</span></div>'; };
+  var sedesH = sedesT.slice(0, 3).map(function (v) { return item(cod3(v), v, todas || ap.some(function (a) { return mios[a.id] && (a.venue_list || []).indexOf(v) >= 0; })); }).join('') + item('ALL', 'Todas las sedes', todas);
+  var zonasH = zonasT.length ? zonasT.slice(0, 8).map(function (a, i) { return item(a.indicativo || String(i + 1), a.zone_name || a.name, !!mios[a.id]); }).join('') : [['1', 'Área de preparación de atletas'], ['2', 'Área de alojamiento'], ['3', 'Campo de enfrentamiento']].map(function (z) { return item(z[0], z[1], true); }).join('');
+  var servH = servT.slice(0, 4).map(function (a) { return item('•', a.name, !!mios[a.id], a.icon_data); }).join('');
+  var det = deleg ? [['Deporte', p.deporte], ['Delegación', p.delegacion], ['Categoría', p.categoria]] : [['Categoría', (cat && cat.nombre) || p.catAcred], ['Vía de registro', p.via]];
+  app.innerHTML = '<main><div class="card"><div class="hero"><div class="foto">' + esc(ini) + '<div class="ring"><span>' + esc(fase.toUpperCase()) + '</span></div><div class="sello"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 21l4.5-2.5 4.5 2.5L15 13.5"/></svg></div></div>' +
+    '<div class="info"><small>Información de la acreditación</small><h1>' + esc(p.nombre) + '</h1><div class="tags"><span class="tag">' + esc(p.tipo) + '</span>' + (deleg ? '<span class="tag">⚑ ' + esc(p.delegacion) + '</span>' : '') + '<span class="tag tag--e' + (off ? ' off' : '') + '">' + (off ? 'Inactiva' : 'Activa') + '</span></div></div>' +
+    '<div class="logos"><img src="assets/logos/mindeporte.svg" alt="Deporte"><b>Intercolegiados</b></div></div>' +
+    '<div class="cuerpo">' + (off ? '<div class="aviso"><b>Esta acreditación está inactiva.</b> Ya no tiene validez para ingresar a las zonas ni usar los servicios del evento.</div>' : '') +
+    '<div class="dos"><div class="acr"><div class="acr__s" style="background:' + esc(col) + '">' + esc(sig) + '</div><div class="acr__q">' + qr(cod + p.doc) + '</div><div class="acr__c">' + esc(cod) + '</div>' +
+    '<dl>' + det.map(function (d) { return '<div><dt>' + esc(d[0]) + '</dt><dd>' + esc(d[1]) + '</dd></div>'; }).join('') + '</dl></div>' +
+    '<div class="acc"><h2>Sedes</h2><div class="g">' + sedesH + '</div><h2>Zonas de acceso</h2><div class="g">' + zonasH + '</div>' + (servH ? '<h2>Servicios</h2><div class="g">' + servH + '</div>' : '') + '</div></div>' +
+    '<div class="desc"><button type="button" class="btn" onclick="alert(\'Demo: aquí se descarga el certificado de participación.\')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Descargar certificado de participación</button><img src="assets/logos/naowee.svg" alt="Naowee"></div></div></div></main>';
+})();
+</script>
+</body></html>
