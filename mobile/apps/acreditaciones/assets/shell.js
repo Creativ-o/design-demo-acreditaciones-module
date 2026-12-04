@@ -37,7 +37,7 @@
   const NAV = [
     { s: 'Parametrización', c: [['Permisos de acceso', '#permisos', 'key'], ['Categorías', '#categorias', 'id'], ['Tipos de acreditados', '#tipos', 'tags', ['/parametrization/accredited-types']], ['Formularios de registro', '#formularios', 'doc']] },
     { s: 'Entrega de acreditaciones', c: [['Gestión de acreditables', '#habilitados', 'users', ['/delivery/enabled']], ['Lista de acreditados', '#acreditados', 'list', ['/delivery/accredited', '/delivery/event-accredited']], ['Lotes de carnets', '#lotesgen', 'box', ['/delivery/card-batches']], ['Certificados', '#certgen', 'shield']] },
-    { s: 'Auditoría', c: [['Auditoría del evento', '/audit', 'clock']] }
+    { s: 'Auditoría', c: [['Auditoría del evento', '#auditoria', 'clock', ['/audit']]] }
   ];
 
   // Perfiles de la demo, como en Incentivos: cada rol es una persona (avatar con iniciales, nombre, «Rol · descripción»).
@@ -45,11 +45,11 @@
   // las personas son el mismo elenco de la demo de Incentivos: se cambian solo acá. `ok` = rutas del menú que ve
   // ('*' = todas); `extra` = lo que aún no existe y se muestra «próximamente». Solo filtra el menú: la ruta escrita a mano abre igual.
   const ROLES = [
-    { id: 'gestor', n: 'Gestor de acreditaciones', d: 'Parametriza usuarios, permisos y tipos', p: 'Danna Arrieta', i: 'DA', bg: '#c4b5fd', fg: '#4c1d95', ok: '#accesos #validador #usuarios #perfilusuario #registros #permisos #categorias #tipos #formularios /parametrization/accredited-types #habilitados #acreditados #lotesgen /delivery/enabled /delivery/accredited /delivery/card-batches #certgen /audit', extra: [{ s: 'Validaciones', c: [['Control de accesos', '#accesos', 'list'], ['Escanear y validar', '#validador', 'scan']] }] },
+    { id: 'gestor', n: 'Gestor de acreditaciones', d: 'Parametriza usuarios, permisos y tipos', p: 'Danna Arrieta', i: 'DA', bg: '#c4b5fd', fg: '#4c1d95', ok: '#accesos #validador #usuarios #perfilusuario #registros #permisos #categorias #tipos #formularios /parametrization/accredited-types #habilitados #acreditados #lotesgen /delivery/enabled /delivery/accredited /delivery/card-batches #certgen #auditoria /audit', extra: [{ s: 'Validaciones', c: [['Control de accesos', '#accesos', 'list'], ['Escanear y validar', '#validador', 'scan']] }] },
     { id: 'operador', n: 'Operador de acreditaciones', d: 'Entrega y gestiona operadores externos', p: 'Jorge Guzman', i: 'JG', bg: '#fed7aa', fg: '#9a3412', ok: '#accesos #validador #usuarios #perfilusuario #registros #formularios #habilitados #acreditados #lotesgen /delivery/enabled /delivery/accredited /delivery/card-batches #certgen', extra: [{ s: 'Validaciones', c: [['Control de accesos', '#accesos', 'list'], ['Escanear y validar', '#validador', 'scan']] }] },
     { id: 'externo', n: 'Operador externo', d: 'Coordinador de acreditaciones', p: 'Isa Pabon', i: 'IP', bg: '#bfdbfe', fg: '#1e3a8a', ok: '#registros #miperfil', extra: [{ s: 'Registro de acreditados', c: [['Registros', '#registros', 'users', ['/delivery/enabled']], ['Mi perfil', '#miperfil', 'id']] }] },
     { id: 'invitado', n: 'Persona invitada', d: 'Se registra desde el enlace, sin iniciar sesión', p: 'Invitado por enlace', i: 'PI', bg: '#fde68a', fg: '#92400e', ok: '' },
-    { id: 'validador', n: 'Validador', d: 'Escanea y valida accesos', p: 'Esteban Mora', i: 'EM', bg: '#bbf7d0', fg: '#166534', ok: '#validador #accesos', extra: [{ s: 'Validaciones', c: [['Mis validaciones', '#accesos', 'list'], ['Escanear y validar', '#validador', 'scan']] }] }
+    { id: 'validador', n: 'Validador', d: 'Escanea y valida accesos', p: 'Esteban Mora', i: 'EM', bg: '#bbf7d0', fg: '#166534', ok: '#validador #accesos #perfilvalidador', extra: [{ s: 'Validaciones', c: [['Mis validaciones', '#accesos', 'list'], ['Escanear y validar', '#validador', 'scan'], ['Mi perfil', '#perfilvalidador', 'id']] }] }
   ];
   // Administración GLOBAL (fuera de cualquier evento): sin panel lateral ni chip de evento; se llega desde el selector de eventos
   // (pestañas «Eventos | Usuarios») o desde el menú del perfil. Solo lo ve quien tenga permiso (hoy, el Gestor).
@@ -221,6 +221,8 @@
     if (!t.closest('.ish-dd')) cerrar();
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrar(); });
+  // Con el ratón, el botón pulsado pierde el foco: así no se queda con el color de «presionado» al sacar el cursor.
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.nwt-button,.nwt-icon-button__content,.nwt-tabs__tab'); if (b && e.detail > 0 && !b.matches(':focus-visible')) setTimeout(() => { if (document.activeElement === b) b.blur(); }, 0); }, true);
 
   // El micro avisa por `acred-ruta` cada vez que cambia de pantalla; los redirects (replaceState) se cubren acá.
   history.replaceState = (...a) => { replace(...a); pintar(); };

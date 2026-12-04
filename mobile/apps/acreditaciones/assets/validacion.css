@@ -1405,3 +1405,442 @@ button.ish-ext-kpi:hover .ish-ext-kpi__v{color:#d74009}
 .ish-ext .nwt-datatable__table{overflow-x:hidden}
 .ish-ext-split__l .nwt-datatable__title{font-size:13px;line-height:1.3}
 .ish-ext .ish-ext-rev{white-space:nowrap;flex:none}
+
+/* Revisión de documentos: las columnas no se pasan del ancho (el hueco de 12 px entre celdas sumaba 36 px y cortaba «Fecha de cargue»); el estado va a la izquierda, sin saltar entre «En revisión» y «Aprobado». */
+.ish-ext-split__l .nwt-datatable__header,.ish-ext-split__l .nwt-datatable__record{gap:0}
+.ish-ext-split__l .nwt-datatable__title,.ish-ext-split__l .nwt-datatable__cell{padding-inline:6px}
+.ish-ext-split__l .nwt-datatable__title{white-space:nowrap}
+.ish-ext .nwt-datatable__title.ish-c,.ish-ext .nwt-datatable__cell.ish-c{justify-content:flex-start;text-align:left}
+/* Acreditados: estado y entrega centrados bajo su encabezado. */
+.ish-entrega:not(.ish-ext) .nwt-datatable__title.ish-c,.ish-entrega:not(.ish-ext) .nwt-datatable__cell.ish-c{justify-content:center;text-align:center}
+/* Botones: el resultado del hover se quita al sacar el cursor; el foco con ratón no deja el color de «presionado». */
+.ish-perms .nwt-icon-button__content:hover:not(:disabled){background:#ffedc7}
+.ish-perms .nwt-icon-button__content:active:not(:disabled){background:#ffdaa3}
+.ish-perms .nwt-icon-button__content:focus:not(:focus-visible):not(:hover):not(:active){background:transparent}
+.ish-colapsa-todo .nwt-button:focus:not(:focus-visible):not(:hover):not(:active){--pvt-button-background:transparent}
+.ish-colapsa-todo .nwt-button:focus-visible{outline:2px solid #d74009;outline-offset:2px}
+/* Pestañas: sin líneas laterales ni anillo al elegirlas (clic, teclado o toque); solo la barra naranja de abajo. */
+.ish-tabs .nwt-tabs__tab{-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none;border-image:none!important}
+.ish-tabs .nwt-tabs__tab:not(.nwt-tabs__tab--active){box-shadow:none!important}
+/* Acreditados, columna Entrega: el texto de «Entregada» y «Por entregar» queda en el mismo eje central; el check se cuelga a la izquierda sin descentrar el texto. */
+.ish-entrega .nwt-datatable__cell .ish-ent--si{position:relative}
+.ish-entrega .nwt-datatable__cell .ish-ent--si svg{position:absolute;left:-22px;top:50%;transform:translateY(-50%)}
+/* Acreditados: en filas altas (Grupo en varias líneas) lote, estado, entrega y perfil quedan centrados en vertical, en la misma línea. */
+.ish-entrega:not(.ish-ext) tr.nwt-datatable__record{align-items:center}
+.ish-entrega:not(.ish-ext) tr.nwt-datatable__record > .nwt-datatable__cell{align-self:center}
+
+/* ── Validador: resultado del escaneo con el perfil de la acreditación ── */
+.ish-ph__scr.claro .ish-ph-st{color:#282834}
+.ish-vr{display:contents;font-family:Inter,'Google Sans',system-ui,sans-serif}
+.ish-vr-top{flex:none;position:relative;z-index:2;background:#fff;padding:50px 14px 8px}
+.ish-vr-tj{border:1.5px solid #e1dfeb;border-radius:16px;padding:8px 8px 12px;background:#fff}
+.ish-vr-banner{position:relative;height:84px;border-radius:10px;overflow:hidden;background:#7e2486}
+.ish-vr-banner img{position:absolute;left:0;top:-12px;width:100%;max-width:none;height:auto;display:block}
+.ish-vr-reg{position:absolute;right:8px;top:8px;display:flex;align-items:center;gap:5px;height:26px;padding:0 10px 0 8px;border-radius:999px;background:#fff;color:#1b1b2a;font:700 12px Inter,sans-serif}
+.ish-vr-reg svg{width:13px;height:13px}
+.ish-vr-av{width:72px;height:72px;margin:-34px auto 0;border-radius:50%;border:4px solid #dcd9e8;overflow:hidden;background:#f3e9f5;position:relative}
+.ish-vr-av img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.ish-vr-nf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;padding:4px 10px 0}
+.ish-vr-nf h3{margin:0;font:800 18px/21px Inter,sans-serif;letter-spacing:-.015em;color:#282834}
+.ish-vr-nf h3 span{display:block;text-transform:uppercase}
+.ish-vr-meta{display:flex;align-items:center;gap:6px;margin-top:7px}
+.ish-vr-meta b{font:700 13px/18px Inter,sans-serif;color:#adadad}
+.ish-vr-est{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:12px;background:#e6efc2;color:#2f6b31;font:600 11px/16px Inter,sans-serif}
+.ish-vr-est::before{content:"";width:5px;height:5px;border-radius:50%;background:#458a4b}
+.ish-vr-est.off{background:#e7e9f3;color:#646587}.ish-vr-est.off::before{background:#8788ab}
+.ish-vr-dep{height:34px;padding:0 18px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font:800 15px Inter,sans-serif;letter-spacing:.08em}
+.ish-vr-panel{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 6px 0;padding:10px 12px;background:#e9e8f0;border:1px solid #dedcea;border-radius:12px}
+.ish-vr-it{display:flex;align-items:center;gap:8px;min-width:0}
+.ish-vr-ic{flex:none;width:26px;height:26px;display:block}
+.ish-vr-bandera{flex:none;width:38px;height:22px;border-radius:3px;overflow:hidden;display:grid;grid-template-rows:1fr 1fr 1fr;box-shadow:0 0 0 1px #d0d4e6}
+.ish-vr-bandera i:nth-child(1){background:#2b4f9b}.ish-vr-bandera i:nth-child(2){background:#fff}.ish-vr-bandera i:nth-child(3){background:#458a4b}
+.ish-vr-it small{display:block;font:700 9px/11px Inter,sans-serif;letter-spacing:.04em;color:#a9a9b3;text-transform:uppercase}
+.ish-vr-it strong{display:block;font:800 13px/17px Inter,sans-serif;color:#221c3a;overflow-wrap:anywhere}
+.ish-vr-scr{flex:1;min-height:0;overflow:auto;padding:10px 14px 110px;scrollbar-width:none;background:#fff}
+.ish-vr-scr::-webkit-scrollbar{display:none}
+.ish-vr-t{margin:0 0 0 4px;font:700 16px/20px Inter,sans-serif;color:#221c3a}
+.ish-vr-sub{margin:3px 0 10px 4px;font:400 12px/16px Inter,sans-serif;color:#646587}
+.ish-vr-caja{border:1px solid #e1dfeb;border-radius:16px;padding:6px 14px 4px;margin-bottom:12px;background:#fff}
+.ish-vr-caja h5{margin:0;padding:6px 0 2px;display:flex;align-items:center;justify-content:space-between;font:700 13px/18px Inter,sans-serif;color:#221c3a}
+.ish-vr-n{min-width:18px;padding:2px 8px;border-radius:999px;background:#ffedc7;color:#b83100;font:600 10px/12px Inter,sans-serif;text-align:center}
+.ish-vr-fila{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid #e7e9f3}
+.ish-vr-fila:first-of-type{border-top:0}
+.ish-vr-fila__t{flex:1;min-width:0}
+.ish-vr-fila b{display:block;font:600 13px/16px Inter,sans-serif;color:#282834}
+.ish-vr-fila small{display:block;margin-top:2px;font:400 11px/14px Inter,sans-serif;color:#646587}
+.ish-vr-cnt{flex:none;padding:2px 8px;border-radius:999px;background:#ffedc7;color:#b83100;font:600 11px/14px Inter,sans-serif}
+.ish-vr-btn{flex:none;height:36px;padding:0 18px;border:0;border-radius:12px;background:#d74009;color:#fff;font:700 13px Inter,sans-serif;cursor:pointer;transition:background-color .2s}
+.ish-vr-btn:hover{background:#b83100}.ish-vr-btn:active{background:#942700}
+.ish-vr-btn:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(215,64,9,.3)}
+.ish-vr-scr .ish-ph-otro{margin-top:2px}
+/* Lotes de carnets: la tabla y el estado vacío van debajo de los filtros (antes quedaban dentro de la fila de filtros); 10 px de aire sobre el encabezado. */
+.ish-filtros:has(.ish-filtro-fecha) + .nwt-datatable .nwt-datatable__header{margin-top:10px}
+/* Certificados y revisión: la pestaña activa lleva una sola línea naranja abajo; el indicador deslizante duplicaba la barra en los bordes del botón. */
+.ish-tabs .nwt-tabs__indicator{display:none!important}
+/* Mis validaciones (celular): tarjetas ordenadas — persona y resultado, servicio con etiqueta, fecha e ID. */
+.ish-vl-top .ish-vr-t{display:flex;align-items:center;gap:8px;font-size:18px;line-height:24px}
+.ish-vl-fs{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:6px;margin-top:2px}
+.ish-vl-f{display:grid;gap:2px;min-width:0}
+.ish-vl-f span{font:600 9px/11px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#a9a9b3}
+.ish-vl-f select{width:100%;height:34px;padding:0 22px 0 8px;border:1px solid #d0d4e6;border-radius:10px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23646587' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 6px center/14px;font:600 11px Inter,sans-serif;color:#221c3a;appearance:none;-webkit-appearance:none;text-overflow:ellipsis;cursor:pointer}
+.ish-vl-f select:focus-visible{outline:0;border-color:#d74009;box-shadow:0 0 0 3px rgba(215,64,9,.18)}
+.ish-vl-it{border:1px solid #e1dfeb;border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff;display:grid;gap:6px}
+.ish-vl-a{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ish-vl-a b{font:700 14px/18px Inter,sans-serif;color:#221c3a;min-width:0}
+.ish-vl-a .ish-ph-tag{flex:none;height:22px;padding:0 9px;font:600 11px Inter,sans-serif}
+.ish-vl-p{display:flex;align-items:center;justify-content:space-between;gap:8px;font:500 12px/16px Inter,sans-serif;color:#282834}
+.ish-vl-p em{flex:none;display:inline-flex;align-items:center;gap:4px;font-style:normal;font:600 11px/14px Inter,sans-serif;color:#646587}
+.ish-vl-m{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;margin-top:2px;border-top:1px solid #e7e9f3;font:400 11px/14px Inter,sans-serif;color:#646587}
+
+/* Mis validaciones — ajustes de comentarios: título más abajo, perfil arriba, filtros de celular (botón + hoja), badge del permiso y días como subtítulo. */
+.ish-vl-top{padding-top:64px}
+.ish-vl-th{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.ish-vl-usr{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid #e1dfeb;background:#fff;color:#7b2d83;display:grid;place-items:center;cursor:pointer}
+.ish-vl-usr svg{width:20px;height:20px}
+.ish-vl-bar{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.ish-vl-bar::-webkit-scrollbar{display:none}
+.ish-vl-fb{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid #d0d4e6;border-radius:999px;background:#fff;color:#221c3a;font:600 12px Inter,sans-serif;cursor:pointer}
+.ish-vl-fb.on{border-color:#d74009;color:#b83100}
+.ish-vl-fb span{min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#d74009;color:#fff;font:700 10px/16px Inter,sans-serif;text-align:center}
+.ish-vl-chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px 0 12px;border:0;border-radius:999px;background:#ffedc7;color:#b83100;font:600 12px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.ish-vl-dia{margin:6px 4px 8px;font:600 12px/16px Inter,sans-serif;color:#646587}
+.ish-vl-dia:first-child{margin-top:2px}
+.ish-vl-p{align-items:center}
+.ish-vl-bdg{display:inline-flex;align-items:center;height:22px;padding:0 10px;border-radius:999px;background:#f3e9f5;color:#7b2d83;font:700 11px/14px Inter,sans-serif}
+.ish-vl-sheet{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end}
+.ish-vl-bd{position:absolute;inset:0;border:0;background:rgba(40,40,52,.45);cursor:pointer}
+.ish-vl-hoja{position:relative;background:#fff;border-radius:22px 22px 0 0;padding:8px 18px 34px;max-height:80%;overflow:auto;animation:ish-vl-sube .3s cubic-bezier(.2,0,0,1)}
+@keyframes ish-vl-sube{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.ish-vl-asa{display:block;width:40px;height:4px;border-radius:2px;background:#d0d4e6;margin:0 auto 12px}
+.ish-vl-hoja h4{margin:0 0 6px;font:700 16px/20px Inter,sans-serif;color:#221c3a}
+.ish-vl-g{padding:10px 0;border-top:1px solid #e7e9f3}
+.ish-vl-g b{display:block;margin-bottom:8px;font:600 12px/16px Inter,sans-serif;color:#646587}
+.ish-vl-ch{display:flex;flex-wrap:wrap;gap:6px}
+.ish-vl-c{height:34px;padding:0 14px;border:1px solid #d0d4e6;border-radius:999px;background:#fff;color:#221c3a;font:600 12px Inter,sans-serif;cursor:pointer}
+.ish-vl-c.on{border-color:#d74009;background:#ffedc7;color:#b83100}
+.ish-vl-pie{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;margin-top:8px}
+.ish-vl-pie .ish-ph-otro{margin:0;height:44px}.ish-vl-ver{height:44px;width:100%}
+@media (prefers-reduced-motion:reduce){.ish-vl-hoja{animation:none}}
+/* Mis validaciones: el permiso es un badge naranja claro (escala naranja del SDK). */
+.ish-vl-bdg{background:#ffedc7;color:#b83100}
+
+/* Mis validaciones: componente de filtros de celular (buscador, permiso con casillas, fecha y etiqueta en píldoras, resumen y «Quitar filtros»). */
+.ish-vl-top{padding-bottom:4px}
+.ish-vf{display:grid;gap:12px;margin:0 0 14px}
+.ish-vf-row{display:flex;gap:8px}
+.ish-vf-campo,.ish-vf-sel{display:flex;align-items:center;gap:10px;width:100%;height:46px;padding:0 16px;border:1px solid #d0d4e6;border-radius:999px;background:#fff;color:#221c3a;font:500 14px Inter,sans-serif;text-align:left}
+.ish-vf-campo{flex:1;color:#646587}
+.ish-vf-campo svg{flex:none}
+.ish-vf-campo input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:500 14px Inter,sans-serif;color:#221c3a}
+.ish-vf-campo input::placeholder{color:#8788ab}
+.ish-vf-campo:focus-within,.ish-vf-sel:focus-visible{outline:0;border-color:#d74009;box-shadow:0 0 0 3px rgba(215,64,9,.18)}
+.ish-vf-g{display:grid;gap:6px;min-width:0}
+.ish-vf-g > b{font:600 9px/11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#a9a9b3;padding-left:6px}
+.ish-vf-dd{position:relative}
+.ish-vf-sel{justify-content:space-between;cursor:pointer;font-weight:600}
+.ish-vf-sel span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ish-vf-sel svg{flex:none;transition:transform .2s}
+.ish-vf-sel[aria-expanded="true"] svg{transform:rotate(180deg)}
+.ish-vf-menu{position:absolute;z-index:6;left:0;right:0;top:calc(100% + 6px);padding:8px;border:1px solid #e1dfeb;border-radius:18px;background:#fff;box-shadow:0 12px 32px rgba(40,40,52,.18);max-height:230px;overflow:auto}
+.ish-vf-op{display:flex;align-items:center;gap:12px;width:100%;padding:10px 8px;border:0;border-radius:12px;background:transparent;color:#221c3a;font:500 14px Inter,sans-serif;text-align:left;cursor:pointer}
+.ish-vf-op:hover{background:#f4f5f9}
+.ish-vf-cb{flex:none;width:24px;height:24px;border:2px solid #8788ab;border-radius:7px;display:grid;place-items:center;background:#fff}
+.ish-vf-cb.on{border-color:#7b2d83;background:#7b2d83}
+.ish-vf-seg{display:flex;gap:2px;padding:4px;border-radius:999px;background:#f1f2f7;overflow-x:auto;scrollbar-width:none}
+.ish-vf-seg::-webkit-scrollbar{display:none}
+.ish-vf-seg button{flex:1 0 auto;height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:#646587;font:600 13px Inter,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .2s,color .2s}
+.ish-vf-seg button.on{background:#fff;color:#221c3a;box-shadow:0 1px 4px rgba(40,40,52,.16)}
+.ish-vf-seg button:focus-visible{outline:2px solid #d74009;outline-offset:-2px}
+.ish-vf-res{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:0;font:500 12px/16px Inter,sans-serif;color:#646587}
+.ish-vf-res:empty{display:none}
+.ish-vf-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ish-vf-q{flex:none;height:30px;padding:0 12px;border:1px solid #d74009;border-radius:999px;background:#fff;color:#b83100;font:600 12px Inter,sans-serif;cursor:pointer}
+.ish-vf-q:hover{background:#ffedc7}
+
+/* Mis validaciones — organización pedida: título grande con «Filtros» y perfil a la derecha; permiso con lupa; etiqueta y fecha lado a lado; resumen con «Quitar filtros» y línea. */
+.ish-vl-th{align-items:flex-start;gap:8px}
+.ish-vl-tt{flex:1;min-width:0}
+.ish-vl-th .ish-vr-t{font:800 22px/26px Inter,sans-serif;letter-spacing:-.015em;margin:0}
+.ish-vl-ftr{flex:none;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 10px 0 14px;border:0;border-radius:999px;background:#f1f2f7;color:#646587;font:600 13px Inter,sans-serif;cursor:pointer}
+.ish-vl-ftr i{min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#d74009;color:#fff;font:700 10px/16px Inter,sans-serif;font-style:normal;text-align:center}
+.ish-vl-ftr.on{color:#b83100;background:#ffedc7}
+.ish-vl-fch{display:grid;place-items:center;transition:transform .2s}.ish-vl-fch.abierto{transform:rotate(180deg)}
+.ish-vl-ftr:focus-visible{outline:2px solid #d74009;outline-offset:2px}
+.ish-vf{display:grid;gap:10px;margin:0 0 6px}
+.ish-vf-row{display:flex;align-items:flex-start;gap:8px}
+.ish-vf-row .ish-vf-dd{flex:1;min-width:0}
+.ish-vf-lupa{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid #d0d4e6;background:#fff;color:#221c3a;display:grid;place-items:center;cursor:pointer}
+.ish-vf-lupa.on{border-color:#d74009;color:#d74009;background:#fff7ef}
+.ish-vf-lupa:focus-visible{outline:2px solid #d74009;outline-offset:2px}
+.ish-vf-row--2 .ish-vf-sel{font-size:12.5px;padding:0 12px}
+.ish-vf-dd--der .ish-vf-menu{left:auto;right:0;width:230px}
+.ish-vf-dd--izq .ish-vf-menu{width:230px}
+.ish-vf-rd{flex:none;width:22px;height:22px;border:2px solid #8788ab;border-radius:50%;display:grid;place-items:center;background:#fff}
+.ish-vf-rd.on{border-color:#7b2d83;background:#7b2d83}
+.ish-vf-res{padding:0 4px}
+.ish-vf-q{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 4px;border:0;background:transparent;color:#646587;font:600 12px Inter,sans-serif;cursor:pointer}
+.ish-vf-q:hover{color:#b83100;background:transparent}
+.ish-vf-hr{border:0;border-top:1px solid #e1dfeb;margin:4px 6px 0}
+.ish-vf-campo,.ish-vf-sel,.ish-vf-seg button,.ish-vf-lupa{box-sizing:border-box}
+
+/* Mis validaciones — filtros con animación (plegar/desplegar, búsqueda que se expande), calendario, casillas de etiqueta y título de día más grande. */
+.ish-vf-wrap{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .38s cubic-bezier(.2,0,0,1),opacity .3s ease}
+.ish-vf-wrap.cerrado{grid-template-rows:0fr;opacity:0}
+.ish-vf-in{min-height:0}
+.ish-vf-wrap.cerrado .ish-vf-in,.ish-vf-wrap.anim .ish-vf-in{overflow:hidden}
+.ish-vf-row1{display:grid;grid-template-columns:1fr 46px;gap:8px;align-items:start;transition:grid-template-columns .38s cubic-bezier(.2,0,0,1)}
+.ish-vf-row1.busca{grid-template-columns:46px 1fr}
+.ish-vf-row1 .ish-vf-dd{min-width:0}
+.ish-vf-row1 .ish-vf-sel{transition:padding .38s cubic-bezier(.2,0,0,1)}
+.ish-vf-sel span{transition:opacity .2s ease}
+.ish-vf-row1.busca .ish-vf-sel{padding:0;justify-content:center;gap:0}
+.ish-vf-row1.busca .ish-vf-sel span{opacity:0;width:0;overflow:hidden}
+.ish-vf-bs{display:flex;align-items:center;height:46px;box-sizing:border-box;border:1px solid #d0d4e6;border-radius:999px;background:#fff;overflow:hidden;min-width:0}
+.ish-vf-bs:focus-within{border-color:#d74009;box-shadow:0 0 0 3px rgba(215,64,9,.18)}
+.ish-vf-bs .ish-vf-lupa{flex:none;width:44px;height:44px;border:0;background:transparent;border-radius:50%;color:#221c3a}
+.ish-vf-row1.busca .ish-vf-bs .ish-vf-lupa{color:#d74009}
+.ish-vf-bs input{flex:1;min-width:0;height:100%;padding:0 14px 0 0;border:0;outline:0;background:transparent;font:500 14px Inter,sans-serif;color:#221c3a;opacity:0;transition:opacity .25s ease .12s}
+.ish-vf-row1.busca .ish-vf-bs input{opacity:1}
+.ish-vf-bs input::placeholder{color:#8788ab}
+.ish-vf-dd--cal .ish-vf-menu{width:276px;padding:12px}
+.ish-cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.ish-cal-h b{font:700 13px Inter,sans-serif;color:#221c3a}
+.ish-cal-n{width:32px;height:32px;border:0;border-radius:50%;background:#f1f2f7;display:grid;place-items:center;color:#221c3a;cursor:pointer}
+.ish-cal-s{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin-bottom:4px}
+.ish-cal-s i{font:600 10px Inter,sans-serif;font-style:normal;color:#a9a9b3}
+.ish-cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.ish-cal-d{position:relative;height:34px;border:0;border-radius:50%;background:transparent;font:500 12px Inter,sans-serif;color:#221c3a;cursor:pointer}
+.ish-cal-d:hover{background:#f4f5f9}
+.ish-cal-d.hoy{box-shadow:inset 0 0 0 1px #d74009}
+.ish-cal-d.con::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#d74009}
+.ish-cal-d.sel{background:#d74009;color:#fff}.ish-cal-d.sel::after{background:#fff}.ish-cal-d.sel:hover{background:#b83100}
+.ish-cal-r{display:flex;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid #e7e9f3}
+.ish-cal-q{flex:1;height:30px;border:1px solid #d0d4e6;border-radius:999px;background:#fff;color:#221c3a;font:600 11px Inter,sans-serif;cursor:pointer}
+.ish-cal-q.on{border-color:#d74009;background:#ffedc7;color:#b83100}
+.ish-vl-dia{margin:12px 4px 10px;font:700 16px/20px Inter,sans-serif;color:#221c3a}
+.ish-vl-dia:first-child{margin-top:4px}
+@media (prefers-reduced-motion:reduce){.ish-vf-wrap,.ish-vf-row1,.ish-vf-row1 .ish-vf-sel,.ish-vf-bs input{transition:none}}
+.ish-vr-scr{overflow-x:hidden}
+/* Sin desbordes: las columnas pueden encogerse aunque el texto (resumen, etiquetas) sea largo. */
+.ish-vf{grid-template-columns:minmax(0,1fr)}
+.ish-vf-row1{grid-template-columns:minmax(0,1fr) 46px}
+.ish-vf-row1.busca{grid-template-columns:46px minmax(0,1fr)}
+.ish-vf-sel span{min-width:0}
+.ish-vf-row--2 .ish-vf-dd{flex:1 1 0;min-width:0}
+
+/* Listas desplegables con animación de entrada y salida; selector de fecha del SDK dentro del menú. */
+.ish-vf-menu{transform-origin:top left}
+.ish-vf-dd--der .ish-vf-menu{transform-origin:top right}
+.ish-vf-menu--in{animation:ish-vf-abre .24s cubic-bezier(.2,0,0,1) both}
+.ish-vf-menu--out{animation:ish-vf-cierra .15s ease-in forwards;pointer-events:none}
+.ish-vf-menu--in .ish-vf-op{animation:ish-vf-op .26s cubic-bezier(.2,0,0,1) both}
+.ish-vf-menu--in .ish-vf-op:nth-child(2){animation-delay:.04s}.ish-vf-menu--in .ish-vf-op:nth-child(3){animation-delay:.08s}.ish-vf-menu--in .ish-vf-op:nth-child(4){animation-delay:.12s}.ish-vf-menu--in .ish-vf-op:nth-child(n+5){animation-delay:.16s}
+@keyframes ish-vf-abre{from{opacity:0;transform:translateY(-8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes ish-vf-cierra{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+@keyframes ish-vf-op{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.ish-vf-dd--cal .ish-vf-menu{width:min(340px,100vw);padding:0;border:0;background:transparent;box-shadow:none;max-height:none;overflow:visible}
+.ish-dpm{border:1px solid #e1dfeb;border-radius:18px;background:#fff;box-shadow:0 12px 32px rgba(40,40,52,.18);padding:4px 4px 12px;overflow:hidden}
+.ish-dpm .nwt-date-picker{width:100%;border:0;box-shadow:none;padding:12px 10px 4px;gap:8px;background:transparent}
+.ish-dpm .nwt-date-picker__day{position:relative;width:38px;min-height:38px;font-size:14px}
+.ish-dpm .nwt-date-picker__weekday{width:38px;height:32px;font-size:11px}
+.ish-dpm .nwt-date-picker__month{font-size:15px}
+.ish-dpm .nwt-date-picker__nav{width:34px;height:34px}
+.ish-dpm .nwt-date-picker__item{height:38px;font-size:13px}
+.ish-dpt{display:block;width:4px;height:4px;border-radius:50%;background:#d74009}
+.ish-dpm .nwt-date-picker__day--selected .ish-dpt{background:#fff}
+.ish-dpm .ish-cal-r{margin:4px 12px 0}
+@media (prefers-reduced-motion:reduce){.ish-vf-menu--in,.ish-vf-menu--out,.ish-vf-menu--in .ish-vf-op{animation:none}}
+
+/* Resultado del escaneo: todo se desplaza junto y «Escanear otro carnet» queda como botón flotante sobre la barra inferior. */
+.ish-vr-todo{padding:50px 14px 170px}
+.ish-vr-todo .ish-vr-tj{margin-bottom:14px}
+.ish-vr-t--sec{margin:0 0 3px 4px}
+.ish-vr-flota{position:absolute;left:14px;right:14px;bottom:100px;z-index:5;width:auto;height:48px;margin:0;border:0;border-radius:12px;background:#d74009;color:#fff;font:700 14px Inter,sans-serif;cursor:pointer;transition:background-color .2s}
+.ish-vr-flota:hover{background:#b83100}.ish-vr-flota:active{background:#942700}
+.ish-vr-flota:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(215,64,9,.3)}
+/* Alerta informativa del SDK dentro del celular. */
+.ish-vr-alerta.nwt-alert{margin:0 0 12px}
+.ish-vr-alerta .nwt-alert__content{align-items:center;border-radius:14px}
+.ish-vr-alerta .nwt-alert__label{font:500 13px/1.4 Inter,sans-serif}
+
+/* Filtros de Mis validaciones — transiciones suaves: la búsqueda se expande con flex; el resumen y las tarjetas cambian con fundido. */
+.ish-vf-row1{display:flex;gap:8px;align-items:flex-start;grid-template-columns:none}
+.ish-vf-row1 .ish-vf-dd{flex:1 1 0;min-width:0;transition:flex .42s cubic-bezier(.2,0,0,1)}
+.ish-vf-row1 .ish-vf-bs{flex:0 0 46px;transition:flex .42s cubic-bezier(.2,0,0,1),border-color .2s,box-shadow .2s}
+.ish-vf-row1.busca .ish-vf-dd{flex:0 0 46px}
+.ish-vf-row1.busca .ish-vf-bs{flex:1 1 0}
+.ish-vf-row1 .ish-vf-sel{transition:padding .42s cubic-bezier(.2,0,0,1)}
+.ish-vf-bs .ish-vf-lupa{transition:color .2s}
+.ish-vf-hr{display:none}
+.ish-vf-res{max-height:32px;opacity:1;overflow:hidden;transition:max-height .32s cubic-bezier(.2,0,0,1),opacity .25s ease}
+.ish-vf-res.oculto{max-height:0;opacity:0}
+.ish-vf-res:empty{display:flex}
+[data-vl-cuerpo]{transition:opacity .13s ease,transform .13s ease}
+[data-vl-cuerpo].ish-vl-sale{opacity:0;transform:translateY(6px)}
+[data-vl-cuerpo].ish-vl-entra > *{animation:ish-vl-in .34s cubic-bezier(.2,0,0,1) both}
+[data-vl-cuerpo].ish-vl-entra > :nth-child(2){animation-delay:.04s}[data-vl-cuerpo].ish-vl-entra > :nth-child(3){animation-delay:.08s}[data-vl-cuerpo].ish-vl-entra > :nth-child(4){animation-delay:.12s}[data-vl-cuerpo].ish-vl-entra > :nth-child(n+5){animation-delay:.16s}
+@keyframes ish-vl-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ish-vf-cb,.ish-vf-rd{transition:background-color .15s,border-color .15s}
+@media (prefers-reduced-motion:reduce){.ish-vf-row1 .ish-vf-dd,.ish-vf-row1 .ish-vf-bs,.ish-vf-res,[data-vl-cuerpo]{transition:none}[data-vl-cuerpo].ish-vl-entra > *{animation:none}}
+
+/* Celular del validador: botones de la marca Naowee (naranja del SDK), fondo de los avisos igual al de la plataforma y alerta del SDK en el fallo de lectura. */
+.ish-ph-btn{background:#d74009}.ish-ph-btn:hover{background:#b83100}.ish-ph-btn:active{background:#942700}
+.ish-ph-otro{border-color:#d74009;color:#b83100}.ish-ph-otro:hover{background:#ffedc7}
+.ish-ph-grande{background:#d74009}.ish-ph-grande:hover{background:#b83100}
+.ish-ph-modal{background:rgba(0,43,91,.45);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.ish-ph-modal__c{border-radius:28px;box-shadow:0 24px 64px rgba(0,43,91,.28);font-family:Inter,sans-serif}
+.ish-ph-modal__c h3{font:700 20px/24px Inter,sans-serif;color:#282834}
+.ish-ph-modal__c p{font:400 14px/1.45 Inter,sans-serif;color:#434565}
+.ish-ph-modal__ok{background:#1f8923}
+.ish-ph-modal .ish-ph-btn--l{background:#d74009;font-family:Inter,sans-serif;font-weight:700;border-radius:12px}
+.ish-ph-fallo{padding:14px;text-align:left}
+.ish-ph-fallo .ish-vr-alerta{margin:0 0 12px}
+.ish-ph-fallo .ish-vr-alerta .nwt-alert__content{align-items:flex-start}
+.ish-ph-fallo .ish-ph-btn--l,.ish-ph-fallo .ish-ph-otro{font-family:Inter,sans-serif;font-weight:700;border-radius:12px}
+.ish-vr-x{position:absolute;left:8px;top:8px;z-index:3;width:30px;height:30px;border:0;border-radius:50%;background:#fff;color:#221c3a;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 6px rgba(40,40,52,.25)}
+.ish-vr-x:hover{background:#ffedc7}.ish-vr-x:focus-visible{outline:2px solid #d74009;outline-offset:2px}
+.ish-ph-otro.ish-vr-flota{background:#d74009;color:#fff;border:0}
+.ish-ph-otro.ish-vr-flota:hover{background:#b83100}
+/* Inicio del validador: solo el botón grande de escanear, centrado. */
+.ish-vi{display:flex;align-items:center;justify-content:center;padding:50px 20px 110px}
+.ish-vi .ish-ph-grande{margin:0;box-shadow:none;border-radius:20px}
+
+/* Comentarios del validador: etiquetas de selección en naranja de marca, perfil con el diseño de la plataforma y validación no exitosa. */
+.ish-vf-cb.on,.ish-vf-rd.on{border-color:#d74009;background:#d74009}
+.ish-ph-modal__ok--no{background:#b42318}
+.ish-ph-modal__mot{margin:0 0 6px;padding:8px 12px;border-radius:12px;background:#fde4e1;color:#7a1710!important;font:600 13px/1.4 Inter,sans-serif!important}
+.ish-vl-mot{padding:6px 10px;border-radius:10px;background:#fde4e1;color:#7a1710;font:600 12px/16px Inter,sans-serif}
+.ish-vp-av{display:grid;place-items:center;background:#f3e9f5;color:#7b2d83;font:800 24px Inter,sans-serif}
+.ish-vp-nf{grid-template-columns:minmax(0,1fr);text-align:center}
+.ish-vp-nf .ish-vr-meta{justify-content:center}
+.ish-vp-caja{padding:4px 14px}
+.ish-vp-f{display:grid;gap:2px;padding:10px 0;border-top:1px solid #e7e9f3}
+.ish-vp-f:first-child{border-top:0}
+.ish-vp-f small{font:600 10px/12px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#a9a9b3}
+.ish-vp-f b{font:600 13px/18px Inter,sans-serif;color:#221c3a;overflow-wrap:anywhere}
+.ish-vp-sv{display:flex;flex-wrap:wrap;gap:6px;padding:4px}
+
+/* Resultado del escaneo: contadores de uso en gris y botón bloqueado cuando el tope se alcanzó (en el día o en total). */
+.ish-vr-cnt{background:#e7e9f3;color:#646587}
+.ish-vr-btn:disabled,.ish-vr-btn[aria-disabled="true"]{background:#e7e9f3;color:#a9a9b3;cursor:not-allowed}
+.ish-vr-btn:disabled:hover{background:#e7e9f3}
+.ish-vp-tipo{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px}
+.ish-vp-tipo small{font:600 10px/12px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#a9a9b3}
+
+/* Control de accesos: los mismos filtros del celular en una fila (buscador, permiso, etiqueta y fecha) con resumen y «Quitar filtros». */
+.ish-af{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px}
+.ish-af-q{flex:1 1 300px;max-width:440px;width:auto}
+.ish-af .ish-af-dd{flex:0 0 230px;min-width:0}
+.ish-af .ish-vf-dd--cal .ish-vf-menu{right:0;left:auto}
+.ish-af-res{margin:10px 4px 14px}
+.ish-af-res .ish-vf-q{color:#646587}
+.ish-af-res .ish-vf-q:hover{color:#b83100}
+
+/* Auditoría del evento */
+.ish-au .ish-au-tabs{margin-bottom:16px}
+.ish-au .ish-af{margin-bottom:10px;flex-wrap:wrap}
+.ish-au .ish-au-f2{margin-bottom:12px}
+.ish-au .ish-af-q{flex:1 1 260px;min-width:220px}
+.ish-au-rep{position:relative}
+.ish-au-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:290px;background:#fff;border:1px solid #e3e5ee;border-radius:12px;box-shadow:0 12px 32px rgba(40,40,52,.16);padding:6px;display:flex;flex-direction:column}
+.ish-au-menu button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:0;background:none;padding:10px 12px;border-radius:8px;cursor:pointer;font:inherit}
+.ish-au-menu button:hover:not(:disabled){background:#f1f2f8}
+.ish-au-menu button:disabled{opacity:.45;cursor:not-allowed}
+.ish-au-menu b{font:600 14px var(--ish-font);color:#282834}
+.ish-au-menu small{font:400 12px var(--ish-font);color:#6a6c80}
+.ish-au-f,.ish-au-p{display:flex;flex-direction:column;line-height:1.3}
+.ish-au-f small,.ish-au-p small{color:#6a6c80;font-size:12px}
+.ish-au-a{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.ish-au-per{border:1px solid #e3e5ee;border-radius:12px;padding:16px;margin:4px 0 16px;background:#fafbfe}
+.ish-au-per__h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.ish-au-per__h b{display:block;font:600 16px var(--ish-font);color:#282834}
+.ish-au-per__h span{font:400 13px var(--ish-font);color:#6a6c80}
+.ish-au-tag{padding:4px 10px;border-radius:999px;font:600 12px var(--ish-font);white-space:nowrap}
+.ish-au-tag--ok{background:#dff5e6;color:#0e6b2f}
+.ish-au-tag--off{background:#eceef6;color:#4a4c60}
+.ish-au-per__g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ish-au-st{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid #e3e5ee;border-radius:10px;padding:10px 12px;min-width:0}
+.ish-au-st small{font:500 12px var(--ish-font);color:#6a6c80}
+.ish-au-st b{font:600 15px var(--ish-font);color:#282834}
+.ish-au-st span{font:400 12px var(--ish-font);color:#6a6c80;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:900px){.ish-au-per__g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ish-au-menu.ish-vf-menu{left:auto;right:0;width:300px;min-width:0}
+
+/* Filtros web (Control de accesos y Auditoría): mismo estilo que los de la Lista de acreditados (buscador píldora y selectores de 12px en 3 columnas). */
+.ish-af{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.ish-af .ish-af-q{grid-column:1/-1;flex:none;max-width:520px;width:100%;height:48px;box-sizing:border-box;border-color:#d0d4e6}
+.ish-af .ish-af-q input{font-weight:400}
+.ish-af .ish-af-dd{flex:none;width:100%}
+.ish-af .ish-vf-campo.ish-vf-sel,.ish-af .ish-af-dd>.ish-vf-sel{height:48px;border-radius:12px;border-color:#8788ab;font-weight:400;color:#282834;justify-content:space-between}
+.ish-au .ish-af-q{min-width:0}
+.ish-au .ish-au-f2{margin-bottom:12px}
+.ish-vr-t--sec{margin-bottom:8px}
+.ish-au-d{display:flex;flex-direction:column;gap:2px;line-height:1.3}
+.ish-au-d b{font:600 14px var(--ish-font);color:#282834}
+.ish-au-d small{font:400 12px var(--ish-font);color:#6a6c80}
+.ish-au-mot{font:500 12px var(--ish-font);color:#b42318}
+.ish-au .ish-fil{margin-bottom:16px}
+.ish-fil [data-au-quitar]{margin-left:auto}
+.ish-au .ish-filtro-fecha{display:flex;flex-direction:column;gap:4px}
+.ish-au-fecha{position:relative}
+.ish-au-fb{text-align:left;cursor:pointer;font-weight:400}
+.ish-au-cal{position:absolute;z-index:30;top:calc(100% + 6px);left:0;min-width:300px;background:#fff;border:1px solid #e3e5ee;border-radius:12px;box-shadow:0 12px 32px rgba(40,40,52,.16);padding:8px}
+.ish-au-rg{background:#ffedc7!important;border-radius:0!important}
+.ish-au table{table-layout:fixed;width:100%}
+.ish-au-cut{display:block;max-width:100%;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.ish-au-a,.ish-au-p,.ish-au-d{min-width:0;max-width:100%}
+
+/* Auditoría: tarjetas de resumen tipo dashboard (nwt-card pequeña) */
+.ish-au-ks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.ish-au-k{min-width:0}
+.ish-au-k .nwt-card__content{display:flex;flex-direction:column;gap:6px}
+.ish-au-k__h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ish-au-k__h span:first-child{text-transform:uppercase;letter-spacing:.04em;color:#5f6188;font-weight:700;font-size:12px}
+.ish-au-k__i{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-style:normal}
+.ish-au-k__i .nwt-icon{font-size:16px;display:flex}
+.ish-au-k__i--azul{background:#d5f1fc;color:#1b3a6b}.ish-au-k__i--verde{background:#e0f7df;color:#2f6b2a}.ish-au-k__i--rojo{background:#fbe4e6;color:#c0302f}.ish-au-k__i--naranja{background:#fdf0dd;color:#d74009}
+.ish-au-k__v{display:flex;align-items:baseline;gap:8px}
+.ish-au-k__v b{font-size:26px;line-height:1.1;color:#282834}
+.ish-au-k__v small{color:#5f6188}
+.ish-au-k__s{display:flex;align-items:center;gap:8px;color:#5f6188}
+.ish-au-k__t{color:#5f6188}
+.ish-au-k .nwt-progress-bar{--pvt-progress-fill:#c4421a;margin-top:2px}
+@media(max-width:1100px){.ish-au-ks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ish-au-k{height:auto;min-height:0}
+.ish-au-k .nwt-card__body{padding:12px 16px!important;min-height:0!important;height:auto!important}
+.ish-au-k .nwt-card__content{gap:4px}
+.ish-au-k__i .nwt-icon,.ish-au-k__i .nwt-icon i{font-size:18px;width:18px;height:18px;display:flex;align-items:center;justify-content:center;line-height:1}
+.ish-au-k__v b{font-size:24px}
+.ish-au-ks{align-items:stretch}
+.ish-au-k .nwt-card__body,.ish-au-k .nwt-card__content{padding:0!important;margin:0!important}
+.ish-au-k .nwt-card__body{padding:12px 14px!important}
+.ish-au-k{display:flex}.ish-au-k .nwt-card__body{flex:1}
+/* Cards de Auditoría al estilo de la referencia: sin borde, sombra suave, poco espacio */
+.ish-au-ks{gap:12px}
+.ish-au-k{border:0!important;border-radius:18px;box-shadow:0 2px 14px rgba(40,40,52,.08)}
+.ish-au-k .nwt-card__body{border:0!important;box-shadow:none!important;padding:10px 14px!important}
+.ish-au-k .nwt-card__content{display:flex;flex-direction:column;gap:0}
+.ish-au-k__h{align-items:flex-start}
+.ish-au-k__i{width:30px;height:30px;border-radius:9px}
+.ish-au-k__n{font-size:26px;line-height:1;margin:-6px 0 6px;color:#282834}
+/* Auditoría: los filtros viven en un panel que se despliega, para dejar el espacio a la tabla */
+.ish-au-fil{margin-bottom:12px}
+.ish-au-fil .ish-fil__q{flex:1 1 320px;max-width:520px}
+.ish-au-fil [data-au-quitar]{margin-left:0}
+.ish-au-fil [data-au-fil]{margin-left:0}
+.ish-au-fil .ish-au-fchev{transition:transform .2s ease}
+.ish-au-fil .ish-au-fchev.on{transform:rotate(180deg)}
+.ish-au-pan{flex:0 0 100%;display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+.ish-au-pan.open{grid-template-rows:1fr}
+.ish-au-pan__in{overflow:hidden;min-height:0}
+.ish-au-pan.open .ish-au-pan__in{overflow:visible}
+.ish-au-pan .ish-fil__panel{grid-template-columns:repeat(4,minmax(0,1fr));padding-top:12px}
+@media(max-width:1100px){.ish-au-pan .ish-fil__panel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ish-au-pan:not(.open) .ish-au-pan__in{visibility:hidden;transition:visibility 0s .25s}
+.ish-au-fil [data-au-fil]{margin-left:auto}
+.ish-au-cal{left:auto;right:0}
+.ish-au-k__h span:first-child{font-weight:var(--naotech-subtitle-font-weight)!important}
+.ish-val--perfil .ish-val__g>.nwt-card{display:none}
+.ish-au-cal{min-width:320px;max-height:none;overflow:visible}
+.ish-au-cal--in{animation:ish-au-cal-in .18s ease-out}
+@keyframes ish-au-cal-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
